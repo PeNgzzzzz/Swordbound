@@ -148,7 +148,8 @@ function redraw(n = pending ?? frame()) {
   marks.forEach((button, i) => button.setAttribute('aria-pressed', String(n === cuts[view][selected][i])))
 }
 function applyPosition() {
-  if (pending === null || film.readyState < 1) return
+  // A paused, newly selected camera may have metadata before it can display a frame.
+  if (pending === null || film.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return
   film.currentTime = (pending + .1) / fps
   pending = null
 }
@@ -207,12 +208,14 @@ roofs.forEach((button, i) => button.addEventListener('click', () => jump(cuts[vi
 marks.forEach((button, i) => button.addEventListener('click', () => jump(cuts[view][roof(pending ?? frame())][i])))
 one('.prev', player).addEventListener('click', () => jump((pending ?? frame()) - 1))
 one('.next', player).addEventListener('click', () => jump((pending ?? frame()) + 1))
-film.addEventListener('loadedmetadata', () => {
-  applyPosition()
-  redraw()
-})
+for (const name of ['loadeddata', 'canplay', 'seeked']) {
+  film.addEventListener(name, () => {
+    applyPosition()
+    redraw()
+  })
+}
 film.addEventListener('error', () => { one('.issue', player).hidden = false })
-for (const name of ['timeupdate', 'play', 'pause', 'seeked', 'ended']) {
+for (const name of ['timeupdate', 'play', 'pause', 'ended']) {
   film.addEventListener(name, () => redraw())
 }
 player.addEventListener('keydown', event => {
@@ -254,7 +257,13 @@ player.addEventListener('close', () => {
   }
 })
 window.addEventListener('hashchange', openRecording)
-openRecording()
+// Let the initial navigation finish before starting a direct-linked video.
+// WebKit can otherwise wait for the first frame while the player waits for load.
+window.addEventListener('load', () => {
+  if (directClips.has(location.hash)) {
+    setTimeout(() => { if (!player.open) openRecording() }, 0)
+  }
+}, {once: true})
 document.documentElement.classList.add('js')
 
 // Reveal each group once. Until observed, the page is fully visible without scripts.
