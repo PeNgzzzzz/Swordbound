@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问剑 · Swordbound</title>
+<meta name="description" content="一款用 Unreal Engine 5.9 和 C++ 制作的第三人称武侠游戏原型。看旅人从雨后的街巷借墙上屋，在云水驿和听雨楼试两种起跳方式。">
+<meta name="theme-color" content="#122725">
+<link rel="canonical" href="https://pengzzzzz.github.io/Swordbound/">
+<link rel="alternate" hreflang="zh-Hans" href="https://pengzzzzz.github.io/Swordbound/">
+<link rel="alternate" hreflang="en" href="https://pengzzzzz.github.io/Swordbound/en/">
+<link rel="alternate" hreflang="x-default" href="https://pengzzzzz.github.io/Swordbound/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pengzzzzz.github.io/Swordbound/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="问剑 · Swordbound">
+<meta property="og:description" content="一款用 Unreal Engine 5.9 和 C++ 制作的第三人称武侠游戏原型。看旅人从雨后的街巷借墙上屋，在云水驿和听雨楼试两种起跳方式。">
+<meta property="og:image" content="https://pengzzzzz.github.io/Swordbound/media/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="676">
+<meta property="og:image:alt" content="戴斗笠的旅人立在听雨楼屋脊，望向雾里的远塔。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/seal.svg" type="image/svg+xml">
+<link rel="preload" href="media/titles.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3v18l16-9z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="m14 5 7 7-7 7M3 12h18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<a class="skip" href="#step">跳到轻功演示</a>
+<header class="hero">
+ <picture class="horizon">
+  <source media="(max-aspect-ratio: 4/5)" srcset="media/rooftop-small.webp" width="1050" height="1350">
+  <img src="media/rooftop.webp" width="2400" height="1350" alt="戴斗笠的旅人立在听雨楼屋脊，望向雾里的远塔。" fetchpriority="high">
+ </picture>
+ <nav aria-label="浏览页面">
+  <a class="wordmark" href="#top"><img src="media/seal.svg" width="30" height="30" alt="">Swordbound</a>
+  <div class="desktop"><a href="#step">轻功</a><a href="#movement">动作</a><a href="#town">水巷</a></div>
+  <a class="language" href="en/" lang="en" hreflang="en">English</a>
+  <details class="mobile"><summary aria-label="菜单"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><use href="#i-menu"/></svg></summary><div><a href="#step">轻功</a><a href="#movement">动作</a><a href="#town">水巷</a><a href="https://github.com/PeNgzzzzz/Swordbound">GitHub</a></div></details>
+  <a class="button watch" href="media/water-lane.mp4" data-watch="0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><use href="#i-play"/></svg>看实机</a>
+ </nav>
+ <div class="title">
+  <h1 lang="zh-Hans" aria-label="问剑 · Swordbound">问剑</h1>
+  <p class="kind">第三人称武侠游戏原型</p>
+ </div>
+ <p class="tagline"><span>雨歇江南，</span> <span>借墙上屋。</span></p>
+</header>
+<main>
+<section class="climb" id="step" aria-labelledby="climb-name">
+ <input type="radio" class="sr" name="building" value="post" id="post" checked>
+ <input type="radio" class="sr" name="building" value="inn" id="inn">
+ <img class="wall post" width="2048" height="1152" src="media/post.webp" alt="云水驿的木门旁，旅人面朝墙上的灯笼站定。" loading="lazy">
+ <img class="wall inn" width="2048" height="1152" src="media/inn.webp" alt="听雨楼的花窗前，旅人抬头寻找落脚处。" loading="lazy">
+ <div class="choice">
+  <h2 id="climb-name" class="brush">借墙上屋</h2>
+  <div class="selectors" role="group" aria-label="选择起跳地点">
+   <label for="post">云水驿</label><label for="inn">听雨楼</label>
+  </div>
+  <div class="example post">
+   <p>满内力起跳。按 E 提气用掉 25 点，空中再按 E 蹬墙，用掉 35 点。</p>
+   <div class="reserve"><span>落瓦时的内力</span><strong>40 / 100</strong></div>
+   <meter min="0" max="100" value="40" aria-label="落瓦时的内力"></meter>
+   <div class="snippet">
+    <video src="media/post-loop.mp4" poster="media/post-rest.webp" width="512" height="288" muted loop playsinline preload="none" aria-label="云水驿 · 侧面慢放"></video>
+    <button class="preview square" aria-label="播放预览" data-play="播放预览" data-pause="暂停预览" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+   </div>
+   <a href="media/wall-step.mp4#t=0" class="button open" data-watch="1" data-frame="0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-play"/></svg>看侧面慢放</a>
+  </div>
+  <div class="example inn">
+   <p>先按空格普通跳，再按 E 蹬墙。从满内力起跳，只花 35 点。</p>
+   <div class="reserve"><span>落瓦时的内力</span><strong>65 / 100</strong></div>
+   <meter min="0" max="100" value="65" aria-label="落瓦时的内力"></meter>
+   <div class="snippet">
+    <video src="media/inn-loop.mp4" poster="media/inn-rest.webp" width="512" height="288" muted loop playsinline preload="none" aria-label="听雨楼 · 侧面慢放"></video>
+    <button class="preview square" aria-label="播放预览" data-play="播放预览" data-pause="暂停预览" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+   </div>
+   <a href="media/wall-step.mp4#t=8" class="button open" data-watch="1" data-frame="240"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-play"/></svg>看侧面慢放</a>
+  </div>
+ </div>
+</section>
+<section class="moments" id="movement" aria-labelledby="moments-title">
+ <div class="heading">
+  <div><h2 class="brush" id="moments-title">一跃之间</h2>
+   <p>左右滑动查看动作，点选画面可停在慢放的对应帧。</p></div>
+  <div class="arrows" hidden>
+   <button class="square" type="button" aria-label="上一幅动作" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-prev"/></svg></button>
+   <button class="square" type="button" aria-label="下一幅动作"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+  </div>
+ </div>
+ <div class="meter" aria-hidden="true"><div></div></div>
+ <ol class="sequence" aria-label="云水驿蹬墙动作">
+  <li><a href="media/wall-step.mp4#t=0.000" data-watch="1" data-frame="0" data-still aria-label="查看慢放中的起势">
+    <strong>起势</strong>
+    <p>面向木窗站定。看准檐口，按 E 提气起跳。</p>
+    <div class="portrait"><img src="media/step-0.webp" width="600" height="750" loading="lazy" alt="旅人站在驿站窗前，右方挂着一盏灯笼。"></div>
+   </a></li>
+  <li><a href="media/wall-step.mp4#t=1.767" data-watch="1" data-frame="53" data-still aria-label="查看慢放中的抵墙">
+    <strong>抵墙</strong>
+    <p>右脚前掌贴上木墙，脚跟抬起，膝盖收向胸口。</p>
+    <div class="portrait"><img src="media/step-53.webp" width="600" height="750" loading="lazy" alt="旅人抬起右膝，靴尖抵住木墙。"></div>
+   </a></li>
+  <li><a href="media/wall-step.mp4#t=2.233" data-watch="1" data-frame="67" data-still aria-label="查看慢放中的蹬开">
+    <strong>蹬开</strong>
+    <p>右腿伸展，身体先离开墙面，给突出的屋檐留出距离。</p>
+    <div class="portrait"><img src="media/step-67.webp" width="600" height="750" loading="lazy" alt="右脚离墙，旅人从灯笼旁向上跃起。"></div>
+   </a></li>
+  <li><a href="media/wall-step.mp4#t=3.467" data-watch="1" data-frame="104" data-still aria-label="查看慢放中的越檐">
+    <strong>越檐</strong>
+    <p>左膝领着身体越过瓦沿。红巾还在身后，衣摆已向两侧展开。</p>
+    <div class="portrait"><img src="media/step-104.webp" width="600" height="750" loading="lazy" alt="左膝从屋檐上方抬过，红巾扬起。"></div>
+   </a></li>
+  <li><a href="media/wall-step.mp4#t=4.167" data-watch="1" data-frame="125" data-still aria-label="查看慢放中的落瓦">
+    <strong>落瓦</strong>
+    <p>前脚伸向斜坡，靴底顺着屋瓦的坡度转动。</p>
+    <div class="portrait"><img src="media/step-125.webp" width="600" height="750" loading="lazy" alt="旅人伸出前脚，接近灰色瓦面。"></div>
+   </a></li>
+  <li><a href="media/wall-step.mp4#t=5.400" data-watch="1" data-frame="162" data-still aria-label="查看慢放中的卸力">
+    <strong>卸力</strong>
+    <p>两膝弯曲接住下落的重量。人先站稳，衣摆和巾尾随后垂下。</p>
+    <div class="portrait"><img src="media/step-162.webp" width="600" height="750" loading="lazy" alt="落地时双膝弯曲，背后的红巾尚未垂下。"></div>
+   </a></li>
+ </ol>
+</section>
+<section class="place" id="town" aria-labelledby="town-title">
+ <h2 id="town-title" class="brush">雨后水巷</h2>
+ <p class="lead">从桥头望去，百草堂就在对岸。直走过桥，一点内力也不用花。想从高处认路，不妨先试试身旁的两道屋檐。</p>
+ <div class="mosaic">
+  <figure><img src="media/canal.webp" width="1664" height="936" loading="lazy" alt="从听雨楼回望百草堂、石桥和岸边的乌篷船。"><figcaption>每次起跳只能借墙一次。落地 0.75 秒后，每秒恢复 20 点内力。</figcaption></figure>
+  <div class="key">
+   <svg class="map" viewBox="0 0 500 324" role="img" aria-label="水巷方位示意，左岸有听雨楼、云水驿和出发点，石桥通往对岸的长风镖局和百草堂。" xmlns="http://www.w3.org/2000/svg">
+    <title>水巷方位示意，左岸有听雨楼、云水驿和出发点，石桥通往对岸的长风镖局和百草堂。</title>
+    <g fill="var(--bank)">
+     <path d="M0 0H199V60H184V124H202V197H191V248H202V324H0Z M500 0H299V70H314V125H298V199H309V240H299V324H500Z"/>
+    </g>
+    <path d="M15 121H183V145H322V119H484V203H320V179H190V206H17Z" fill="var(--street)"/>
+    <g fill="var(--rooftile)">
+     <path d="M11 13H48V99H11Z M20 229H47V316H20Z M58 260H128V313H58Z M168 7H194V42H168Z M10 140H24V192H10Z M443 6H484V90H443Z M315 12H349V41H315Z M420 235H483V308H420Z M339 290H383V308H339Z M449 122H467V199H449Z"/>
+    </g>
+    <g transform="translate(250 162) scale(.1)" fill="var(--building)">
+     <rect x="-1470" y="-1195" width="880" height="630"/><rect x="-1895" y="575" width="690" height="600"/>
+     <rect x="1160" y="-1265" width="820" height="640"/><rect x="600" y="525" width="840" height="610"/>
+     <rect x="-485" y="-210" width="970" height="420"/>
+    </g>
+    <g text-anchor="middle" fill="var(--paper)">
+     <text x="147" y="80">听雨楼</text>
+     <text x="95" y="255">云水驿</text>
+     <text x="407" y="73">长风镖局</text>
+     <text x="352" y="250">百草堂</text>
+     <text x="250" y="168">石桥</text>
+    </g>
+    <circle cx="122.5" cy="185.8" r="7" fill="var(--red)"/>
+    <text x="122.5" y="163" text-anchor="middle" fill="var(--ink)">起点</text>
+   </svg>
+   <dl><div><dt>游戏引擎</dt><dd>UE 5.9</dd></div><div><dt>玩法实现</dt><dd>C++</dd></div><div><dt>当前进度</dt><dd>移动与轻功</dd></div><div><dt>已验证平台</dt><dd>Apple 芯片 Mac</dd></div></dl>
+   <p>战斗和送药委托仍在规划中。</p>
+   <a class="under" href="https://github.com/PeNgzzzzz/Swordbound/blob/main/NOTES.md">制作与实测</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <img class="backdrop" src="media/bridge.webp" width="2048" height="1152" alt="石桥通向溪桥镇的门楼和远塔。" loading="lazy">
+ <div class="endlinks">
+  <div><a href="https://github.com/PeNgzzzzz/Swordbound">GitHub 仓库</a><a href="https://github.com/PeNgzzzzz/Swordbound/blob/main/NOTES.md">制作手记</a><a href="https://github.com/PeNgzzzzz/Swordbound/blob/main/CREDITS.md">素材来源</a></div>
+  <div><span>游戏制作与实机录制</span><a href="https://github.com/PeNgzzzzz">PeNgzzzzz</a></div>
+ </div>
+ <div class="print"><div aria-hidden="true">Swordbound</div>
+  <div class="endlinks"><span>实机展示，暂未提供游戏下载。</span><a href="#top">回到页首</a></div>
+ </div>
+</footer>
+<dialog class="theater" aria-labelledby="theater-title">
+ <div class="controls top">
+  <h2 id="theater-title">实机录像</h2>
+  <div class="modes" role="group" aria-label="选择摄影机"><button data-clip="media/water-lane.mp4" data-note="16 秒 · 正常速度" data-poster="media/water-lane.webp" aria-pressed="true">跟随视角</button><button data-clip="media/wall-step.mp4" data-note="16 秒 · 1/3 速度" data-poster="media/wall-step.webp" aria-pressed="false">侧面慢放</button></div>
+  <button class="square dismiss" aria-label="关闭" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+ </div>
+ <video id="movie" controls playsinline muted preload="none" width="1920" height="1080" aria-label="无声实机录像"></video>
+ <p class="issue" role="status" hidden>当前浏览器无法播放内嵌视频，请单独打开视频观看。</p>
+ <div class="controls timeline">
+  <div class="modes" role="group" aria-label="选择屋顶"><button data-roof="0">云水驿</button><button data-roof="1">听雨楼</button></div>
+  <div class="modes" role="group" aria-label="定位动作"><button data-moment="0">抵墙</button><button data-moment="1">越檐</button><button data-moment="2">落瓦</button></div>
+  <div class="frame" role="group" aria-label="变换帧位置"><button class="square prev" aria-label="上一帧"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-prev"/></svg></button><output aria-label="帧" aria-live="off">1 / 480</output><button class="square next" aria-label="下一帧"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-next"/></svg></button></div>
+ </div>
+ <div class="credits"><span class="rate">16 秒 · 正常速度</span><span class="tip">空格播放或暂停，左右键逐帧看。</span><a class="under file" href="media/water-lane.mp4" target="_blank" rel="noopener">单独打开视频</a></div>
+</dialog>
+</body>
+</html>

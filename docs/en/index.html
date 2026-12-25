@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swordbound · 问剑</title>
+<meta name="description" content="A third-person wuxia prototype built with Unreal Engine 5.9 and C++. Watch a wall step from the street to the rooftops of a riverside town.">
+<meta name="theme-color" content="#122725">
+<link rel="canonical" href="https://pengzzzzz.github.io/Swordbound/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://pengzzzzz.github.io/Swordbound/">
+<link rel="alternate" hreflang="en" href="https://pengzzzzz.github.io/Swordbound/en/">
+<link rel="alternate" hreflang="x-default" href="https://pengzzzzz.github.io/Swordbound/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pengzzzzz.github.io/Swordbound/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Swordbound · 问剑">
+<meta property="og:description" content="A third-person wuxia prototype built with Unreal Engine 5.9 and C++. Watch a wall step from the street to the rooftops of a riverside town.">
+<meta property="og:image" content="https://pengzzzzz.github.io/Swordbound/media/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="676">
+<meta property="og:image:alt" content="A traveler in a straw hat looks toward the pagoda from the roof of the inn.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../media/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../media/titles.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../main.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3v18l16-9z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="m14 5 7 7-7 7M3 12h18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<a class="skip" href="#step">Skip to the wall step</a>
+<header class="hero">
+ <picture class="horizon">
+  <source media="(max-aspect-ratio: 4/5)" srcset="../media/rooftop-small.webp" width="1050" height="1350">
+  <img src="../media/rooftop.webp" width="2400" height="1350" alt="A traveler in a straw hat looks toward the pagoda from the roof of the inn." fetchpriority="high">
+ </picture>
+ <nav aria-label="Navigation">
+  <a class="wordmark" href="#top"><img src="../media/seal.svg" width="30" height="30" alt="">Swordbound</a>
+  <div class="desktop"><a href="#step">Wall step</a><a href="#movement">Movement</a><a href="#town">Town</a></div>
+  <a class="language" href="../" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  <details class="mobile"><summary aria-label="Menu"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><use href="#i-menu"/></svg></summary><div><a href="#step">Wall step</a><a href="#movement">Movement</a><a href="#town">Town</a><a href="https://github.com/PeNgzzzzz/Swordbound">GitHub</a></div></details>
+  <a class="button watch" href="../media/water-lane.mp4" data-watch="0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><use href="#i-play"/></svg>Watch gameplay</a>
+ </nav>
+ <div class="title">
+  <h1 lang="zh-Hans" aria-label="Swordbound · 问剑">问剑</h1>
+  <p class="kind">A third-person wuxia prototype</p>
+ </div>
+ <p class="tagline"><span>After the rain,</span> <span>take to the roofs.</span></p>
+</header>
+<main>
+<section class="climb" id="step" aria-labelledby="climb-name">
+ <input type="radio" class="sr" name="building" value="post" id="post" checked>
+ <input type="radio" class="sr" name="building" value="inn" id="inn">
+ <img class="wall post" width="2048" height="1152" src="../media/post.webp" alt="The traveler faces a wall beneath the lanterns at the post house." loading="lazy">
+ <img class="wall inn" width="2048" height="1152" src="../media/inn.webp" alt="The traveler looks up at the eaves of the inn." loading="lazy">
+ <div class="choice">
+  <h2 id="climb-name" class="brush">The wall step</h2>
+  <div class="selectors" role="group" aria-label="Choose a takeoff point">
+   <label for="post">Post house</label><label for="inn">Inn</label>
+  </div>
+  <div class="example post">
+   <p>Press E to spring up for 25 qi, then E again for a 35-qi wall step. Start with a full reserve.</p>
+   <div class="reserve"><span>Qi on landing</span><strong>40 / 100</strong></div>
+   <meter min="0" max="100" value="40" aria-label="Qi on landing"></meter>
+   <div class="snippet">
+    <video src="../media/post-loop.mp4" poster="../media/post-rest.webp" width="512" height="288" muted loop playsinline preload="none" aria-label="Post house · Side view"></video>
+    <button class="preview square" aria-label="Play preview" data-play="Play preview" data-pause="Pause preview" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+   </div>
+   <a href="../media/wall-step.mp4#t=0" class="button open" data-watch="1" data-frame="0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-play"/></svg>Watch in slow motion</a>
+  </div>
+  <div class="example inn">
+   <p>Jump with Space, then press E to push off the wall. From a full reserve, you spend just 35 qi.</p>
+   <div class="reserve"><span>Qi on landing</span><strong>65 / 100</strong></div>
+   <meter min="0" max="100" value="65" aria-label="Qi on landing"></meter>
+   <div class="snippet">
+    <video src="../media/inn-loop.mp4" poster="../media/inn-rest.webp" width="512" height="288" muted loop playsinline preload="none" aria-label="Inn · Side view"></video>
+    <button class="preview square" aria-label="Play preview" data-play="Play preview" data-pause="Pause preview" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+   </div>
+   <a href="../media/wall-step.mp4#t=8" class="button open" data-watch="1" data-frame="240"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-play"/></svg>Watch in slow motion</a>
+  </div>
+ </div>
+</section>
+<section class="moments" id="movement" aria-labelledby="moments-title">
+ <div class="heading">
+  <div><h2 class="brush" id="moments-title">One leap</h2>
+   <p>Swipe through the jump or choose a still to pause the side view at that frame.</p></div>
+  <div class="arrows" hidden>
+   <button class="square" type="button" aria-label="Previous moment" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-prev"/></svg></button>
+   <button class="square" type="button" aria-label="Next moment"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+  </div>
+ </div>
+ <div class="meter" aria-hidden="true"><div></div></div>
+ <ol class="sequence" aria-label="The post house jump">
+  <li><a href="../media/wall-step.mp4#t=0.000" data-watch="1" data-frame="0" data-still aria-label="Pause at Set up">
+    <strong>Set up</strong>
+    <p>Face the wooden shutters. The first press of E spends qi on the takeoff.</p>
+    <div class="portrait"><img src="../media/step-0.webp" width="600" height="750" loading="lazy" alt="A traveler stands beneath the lanterns."></div>
+   </a></li>
+  <li><a href="../media/wall-step.mp4#t=1.767" data-watch="1" data-frame="53" data-still aria-label="Pause at Plant">
+    <strong>Plant</strong>
+    <p>The ball of the right foot finds the wall. The heel lifts as the knee folds in.</p>
+    <div class="portrait"><img src="../media/step-53.webp" width="600" height="750" loading="lazy" alt="A boot braced against the timber."></div>
+   </a></li>
+  <li><a href="../media/wall-step.mp4#t=2.233" data-watch="1" data-frame="67" data-still aria-label="Pause at Push off">
+    <strong>Push off</strong>
+    <p>The right leg extends, moving the body away from the overhang before the climb.</p>
+    <div class="portrait"><img src="../media/step-67.webp" width="600" height="750" loading="lazy" alt="The traveler passes a red lantern."></div>
+   </a></li>
+  <li><a href="../media/wall-step.mp4#t=3.467" data-watch="1" data-frame="104" data-still aria-label="Pause at Clear the eaves">
+    <strong>Clear the eaves</strong>
+    <p>The left knee leads over the tiles. The robe opens while the scarf trails behind.</p>
+    <div class="portrait"><img src="../media/step-104.webp" width="600" height="750" loading="lazy" alt="The forward knee clears the eaves."></div>
+   </a></li>
+  <li><a href="../media/wall-step.mp4#t=4.167" data-watch="1" data-frame="125" data-still aria-label="Pause at Touch down">
+    <strong>Touch down</strong>
+    <p>The leading foot reaches for the roof. The ankle adjusts to match the slope.</p>
+    <div class="portrait"><img src="../media/step-125.webp" width="600" height="750" loading="lazy" alt="One foot reaches toward the tiles."></div>
+   </a></li>
+  <li><a href="../media/wall-step.mp4#t=5.400" data-watch="1" data-frame="162" data-still aria-label="Pause at Settle">
+    <strong>Settle</strong>
+    <p>Bent knees absorb the landing. The scarf and hem come to rest a moment later.</p>
+    <div class="portrait"><img src="../media/step-162.webp" width="600" height="750" loading="lazy" alt="Bent knees and a scarf still in motion."></div>
+   </a></li>
+ </ol>
+</section>
+<section class="place" id="town" aria-labelledby="town-title">
+ <h2 id="town-title" class="brush">After the rain</h2>
+ <p class="lead">The apothecary is just across the stone bridge. Walk there without spending any qi or climb one of the two nearby roofs to get your bearings.</p>
+ <div class="mosaic">
+  <figure><img src="../media/canal.webp" width="1664" height="936" loading="lazy" alt="A view of the apothecary, the stone bridge and a covered boat from the inn."><figcaption>You get one wall step per jump. Qi starts returning 0.75 seconds after landing at 20 points per second.</figcaption></figure>
+  <div class="key">
+   <svg class="map" viewBox="0 0 500 324" role="img" aria-label="The post house and inn share one bank. A stone bridge leads to the escort hall and the apothecary." xmlns="http://www.w3.org/2000/svg">
+    <title>The post house and inn share one bank. A stone bridge leads to the escort hall and the apothecary.</title>
+    <g fill="var(--bank)">
+     <path d="M0 0H199V60H184V124H202V197H191V248H202V324H0Z M500 0H299V70H314V125H298V199H309V240H299V324H500Z"/>
+    </g>
+    <path d="M15 121H183V145H322V119H484V203H320V179H190V206H17Z" fill="var(--street)"/>
+    <g fill="var(--rooftile)">
+     <path d="M11 13H48V99H11Z M20 229H47V316H20Z M58 260H128V313H58Z M168 7H194V42H168Z M10 140H24V192H10Z M443 6H484V90H443Z M315 12H349V41H315Z M420 235H483V308H420Z M339 290H383V308H339Z M449 122H467V199H449Z"/>
+    </g>
+    <g transform="translate(250 162) scale(.1)" fill="var(--building)">
+     <rect x="-1470" y="-1195" width="880" height="630"/><rect x="-1895" y="575" width="690" height="600"/>
+     <rect x="1160" y="-1265" width="820" height="640"/><rect x="600" y="525" width="840" height="610"/>
+     <rect x="-485" y="-210" width="970" height="420"/>
+    </g>
+    <g text-anchor="middle" fill="var(--paper)">
+     <text x="147" y="80">Inn</text>
+     <text x="95" y="255"><tspan x="95" y="247">Post</tspan><tspan x="95" y="265">house</tspan></text>
+     <text x="407" y="73"><tspan x="407" y="65">Escort</tspan><tspan x="407" y="83">hall</tspan></text>
+     <text x="352" y="250" textLength="72" lengthAdjust="spacingAndGlyphs">Apothecary</text>
+     <text x="250" y="168">Bridge</text>
+    </g>
+    <circle cx="122.5" cy="185.8" r="7" fill="var(--red)"/>
+    <text x="122.5" y="163" text-anchor="middle" fill="var(--ink)">Start</text>
+   </svg>
+   <dl><div><dt>Engine</dt><dd>UE 5.9</dd></div><div><dt>Gameplay</dt><dd>C++</dd></div><div><dt>In the prototype</dt><dd>Traversal</dd></div><div><dt>Test platform</dt><dd>Apple silicon Mac</dd></div></dl>
+   <p>Combat and the medicine delivery quest are still planned.</p>
+   <a class="under" href="https://github.com/PeNgzzzzz/Swordbound/blob/main/NOTES.en.md">Build notes and tests</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <img class="backdrop" src="../media/bridge.webp" width="2048" height="1152" alt="The stone bridge leads to the gate with a pagoda in the distance." loading="lazy">
+ <div class="endlinks">
+  <div><a href="https://github.com/PeNgzzzzz/Swordbound">GitHub repository</a><a href="https://github.com/PeNgzzzzz/Swordbound/blob/main/NOTES.en.md">Making the game</a><a href="https://github.com/PeNgzzzzz/Swordbound/blob/main/CREDITS.md">Credits</a></div>
+  <div><span>Game and footage</span><a href="https://github.com/PeNgzzzzz">PeNgzzzzz</a></div>
+ </div>
+ <div class="print"><div aria-hidden="true">Swordbound</div>
+  <div class="endlinks"><span>Gameplay showcase. No game download is available yet.</span><a href="#top">Back to top</a></div>
+ </div>
+</footer>
+<dialog class="theater" aria-labelledby="theater-title">
+ <div class="controls top">
+  <h2 id="theater-title">Gameplay</h2>
+  <div class="modes" role="group" aria-label="Choose a camera"><button data-clip="../media/water-lane.mp4" data-note="16 seconds · Real time" data-poster="../media/water-lane.webp" aria-pressed="true">Chase camera</button><button data-clip="../media/wall-step.mp4" data-note="16 seconds · One-third speed" data-poster="../media/wall-step.webp" aria-pressed="false">Side view</button></div>
+  <button class="square dismiss" aria-label="Close" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+ </div>
+ <video id="movie" controls playsinline muted preload="none" width="1920" height="1080" aria-label="Silent gameplay recording"></video>
+ <p class="issue" role="status" hidden>If playback fails, open the video in a new tab.</p>
+ <div class="controls timeline">
+  <div class="modes" role="group" aria-label="Choose a roof"><button data-roof="0">Post house</button><button data-roof="1">Inn</button></div>
+  <div class="modes" role="group" aria-label="Jump to a moment"><button data-moment="0">Plant</button><button data-moment="1">Clear</button><button data-moment="2">Land</button></div>
+  <div class="frame" role="group" aria-label="Step through the video"><button class="square prev" aria-label="Previous frame"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-prev"/></svg></button><output aria-label="Frame" aria-live="off">1 / 480</output><button class="square next" aria-label="Next frame"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#i-next"/></svg></button></div>
+ </div>
+ <div class="credits"><span class="rate">16 seconds · Real time</span><span class="tip">Space to play or pause. Arrow keys to step through frames.</span><a class="under file" href="../media/water-lane.mp4" target="_blank" rel="noopener">Open video</a></div>
+</dialog>
+</body>
+</html>
